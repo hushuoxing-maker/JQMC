@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<title>节庆美陈3D效果图提示词生成器 · 古月AI</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:"Microsoft YaHei";
+}
+
+body{
+
+padding:40px;
+
+background:linear-gradient(135deg,#141e30,#243b55,#4e54c8,#8f94fb);
+background-size:400% 400%;
+animation:bgmove 18s infinite;
+
+color:white;
+
+}
+
+@keyframes bgmove{
+
+0%{background-position:0% 50%}
+50%{background-position:100% 50%}
+100%{background-position:0% 50%}
+
+}
+
+.container{
+max-width:1200px;
+margin:auto;
+}
+
+.title{
+
+font-size:34px;
+font-weight:800;
+text-align:center;
+margin-bottom:40px;
+
+background:linear-gradient(90deg,#ffffff,#8be9ff);
+-webkit-background-clip:text;
+color:transparent;
+
+}
+
+.panel{
+
+background:rgba(255,255,255,0.1);
+backdrop-filter:blur(16px);
+
+padding:30px;
+
+border-radius:16px;
+
+box-shadow:0 20px 40px rgba(0,0,0,0.4);
+
+margin-bottom:40px;
+
+}
+
+input{
+
+width:100%;
+padding:14px;
+
+border-radius:10px;
+
+border:none;
+
+margin-top:10px;
+margin-bottom:20px;
+
+font-size:15px;
+
+}
+
+button{
+
+width:100%;
+padding:14px;
+
+border:none;
+border-radius:10px;
+
+font-size:16px;
+font-weight:700;
+
+cursor:pointer;
+
+background:linear-gradient(135deg,#6c63ff,#00c9a7);
+color:white;
+
+transition:0.3s;
+
+}
+
+button:hover{
+
+transform:translateY(-3px);
+box-shadow:0 10px 30px rgba(0,0,0,0.4);
+
+}
+
+.results{
+
+display:grid;
+grid-template-columns:repeat(auto-fill,minmax(420px,1fr));
+gap:20px;
+
+}
+
+.card{
+
+background:rgba(255,255,255,0.12);
+backdrop-filter:blur(10px);
+
+padding:20px;
+
+border-radius:14px;
+
+box-shadow:0 10px 25px rgba(0,0,0,0.3);
+
+transition:0.3s;
+
+}
+
+.card:hover{
+
+transform:translateY(-6px);
+box-shadow:0 20px 50px rgba(0,0,0,0.5);
+
+}
+
+.cardTitle{
+
+font-weight:700;
+margin-bottom:10px;
+color:#8be9ff;
+
+}
+
+.prompt{
+
+white-space:pre-wrap;
+line-height:1.6;
+font-size:14px;
+
+}
+
+.copy{
+
+margin-top:12px;
+
+padding:8px 14px;
+
+border:none;
+border-radius:8px;
+
+background:#6c63ff;
+
+color:white;
+
+cursor:pointer;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="title">
+合作伙伴 · 节庆美陈3D效果图提示词生成器
+</div>
+
+<div class="panel">
+
+输入节日主题：
+
+<input id="text" placeholder="例如：商场春节美陈 / 圣诞节广场美陈">
+
+<button onclick="create()">生成20组AI提示词</button>
+
+</div>
+
+<div id="list" class="results"></div>
+
+</div>
+
+
+<script>
+
+function rand(arr){
+return arr[Math.floor(Math.random()*arr.length)]
+}
+
+const scene=[
+
+"商业购物中心中庭空间",
+"城市广场公共空间",
+"文化展览馆大厅",
+"商业步行街街区空间",
+"品牌活动展示空间",
+"大型商场入口空间"
+
+]
+
+const symbol=[
+
+"灯笼、福字、祥云",
+"圣诞树、雪花、礼物盒",
+"满月、玉兔、灯笼",
+"南瓜灯、幽灵装饰",
+"爱心、玫瑰花元素",
+"烟花、星星装饰"
+
+]
+
+const color=[
+
+"红金节日色彩",
+"红绿圣诞色彩",
+"金白节日氛围色",
+"暖橙节日氛围色",
+"粉色浪漫节日色",
+"蓝银冬季节日色"
+
+]
+
+const festival=[
+
+"春节",
+"圣诞节",
+"中秋节",
+"情人节",
+"万圣节",
+"元旦节"
+
+]
+
+function create(){
+
+let text=document.getElementById("text").value
+
+if(text==""){
+alert("请输入节庆主题")
+return
+}
+
+let list=document.getElementById("list")
+
+list.innerHTML=""
+
+for(let i=1;i<=20;i++){
+
+let prompt=
+
+`你需要设计的美陈是：${text}主题的节庆美陈3D效果图，
+
+应用场景是：${rand(scene)} + ${rand(festival)}节日，
+
+核心目标是：烘托节日氛围、传递节日情感，
+
+设计重点是：
+
+强化节日符号（${rand(symbol)}），
+
+色彩贴合节日调性（${rand(color)}），
+
+兼顾大众审美，整体设计温馨喜庆、视觉吸引力强，
+
+打造具有节日氛围的商业美陈空间，
+
+画面要求：真实3D渲染效果图，商业节庆美陈设计，空间层次丰富，灯光氛围强烈，高清视觉效果，适用于AI绘画生成`
+
+let card=document.createElement("div")
+
+card.className="card"
+
+card.innerHTML=`
+
+<div class="cardTitle">提示词 ${i}</div>
+
+<div class="prompt">${prompt}</div>
+
+<button class="copy" onclick="copy(this)">复制提示词</button>
+
+`
+
+list.appendChild(card)
+
+}
+
+}
+
+function copy(btn){
+
+let text=btn.previousElementSibling.innerText
+
+navigator.clipboard.writeText(text)
+
+btn.innerText="已复制"
+
+setTimeout(()=>{
+btn.innerText="复制提示词"
+},1500)
+
+}
+
+</script>
+
+</body>
+
+</html>
