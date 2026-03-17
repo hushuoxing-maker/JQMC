@@ -2,7 +2,7 @@
 <html lang="zh">
 <head>
 <meta charset="UTF-8">
-<title>节庆美陈3D效果图提示词生成器 · 古月AI</title>
+<title>节日美陈3D效果图生成器（商业级）</title>
 
 <style>
 
@@ -14,190 +14,153 @@ font-family:"Microsoft YaHei";
 }
 
 body{
-
 padding:40px;
-
-background:linear-gradient(135deg,#141e30,#243b55,#4e54c8,#8f94fb);
+background:linear-gradient(135deg,#0f0c29,#302b63,#24243e,#1f1c2c);
 background-size:400% 400%;
 animation:bgmove 18s infinite;
-
-color:white;
-
+color:#fff;
 }
 
 @keyframes bgmove{
-
 0%{background-position:0% 50%}
 50%{background-position:100% 50%}
 100%{background-position:0% 50%}
-
 }
 
 .container{
-max-width:1200px;
+max-width:1350px;
 margin:auto;
 }
 
 .title{
-
-font-size:34px;
-font-weight:800;
+font-size:38px;
+font-weight:900;
 text-align:center;
-margin-bottom:40px;
-
-background:linear-gradient(90deg,#ffffff,#8be9ff);
+margin-bottom:10px;
+background:linear-gradient(90deg,#ffffff,#8be9ff,#6c63ff);
 -webkit-background-clip:text;
 color:transparent;
+}
 
+.sub{
+text-align:center;
+opacity:0.7;
+margin-bottom:40px;
 }
 
 .panel{
-
-background:rgba(255,255,255,0.1);
-backdrop-filter:blur(16px);
-
+background:linear-gradient(145deg,rgba(255,255,255,0.08),rgba(255,255,255,0.02));
+backdrop-filter:blur(20px);
 padding:30px;
-
-border-radius:16px;
-
-box-shadow:0 20px 40px rgba(0,0,0,0.4);
-
+border-radius:20px;
+box-shadow:0 30px 80px rgba(0,0,0,0.6);
 margin-bottom:40px;
-
 }
 
 input{
-
 width:100%;
-padding:14px;
-
-border-radius:10px;
-
+padding:16px;
+border-radius:12px;
 border:none;
-
 margin-top:10px;
 margin-bottom:20px;
-
-font-size:15px;
-
+font-size:16px;
+background:rgba(255,255,255,0.1);
+color:#fff;
 }
 
 button{
-
 width:100%;
-padding:14px;
-
+padding:16px;
 border:none;
-border-radius:10px;
-
+border-radius:12px;
 font-size:16px;
-font-weight:700;
-
+font-weight:800;
 cursor:pointer;
-
-background:linear-gradient(135deg,#6c63ff,#00c9a7);
+background:linear-gradient(135deg,#6c63ff,#00c9ff);
 color:white;
-
 transition:0.3s;
-
 }
 
 button:hover{
-
 transform:translateY(-3px);
-box-shadow:0 10px 30px rgba(0,0,0,0.4);
-
+box-shadow:0 20px 60px rgba(0,0,0,0.7);
 }
 
 .results{
-
 display:grid;
 grid-template-columns:repeat(auto-fill,minmax(420px,1fr));
-gap:20px;
-
+gap:26px;
 }
 
 .card{
-
-background:rgba(255,255,255,0.12);
-backdrop-filter:blur(10px);
-
-padding:20px;
-
-border-radius:14px;
-
-box-shadow:0 10px 25px rgba(0,0,0,0.3);
-
+background:linear-gradient(145deg,rgba(255,255,255,0.12),rgba(255,255,255,0.04));
+backdrop-filter:blur(25px);
+padding:22px;
+border-radius:18px;
+box-shadow:0 15px 50px rgba(0,0,0,0.5);
 transition:0.3s;
+position:relative;
+overflow:hidden;
+}
 
+.card::before{
+content:"";
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:3px;
+background:linear-gradient(90deg,#6c63ff,#00c9ff);
 }
 
 .card:hover{
-
-transform:translateY(-6px);
-box-shadow:0 20px 50px rgba(0,0,0,0.5);
-
+transform:translateY(-8px) scale(1.02);
+box-shadow:0 40px 100px rgba(0,0,0,0.8);
 }
 
 .cardTitle{
-
 font-weight:700;
 margin-bottom:10px;
 color:#8be9ff;
-
 }
 
 .prompt{
-
 white-space:pre-wrap;
-line-height:1.6;
+line-height:1.7;
 font-size:14px;
-
+opacity:0.95;
 }
 
 .copy{
-
-margin-top:12px;
-
+margin-top:14px;
 padding:8px 14px;
-
 border:none;
 border-radius:8px;
-
 background:#6c63ff;
-
 color:white;
-
 cursor:pointer;
-
 }
 
 </style>
-
 </head>
 
 <body>
 
 <div class="container">
 
-<div class="title">
-合作伙伴 · 节庆美陈3D效果图提示词生成器
-</div>
+<div class="title">节日美陈3D效果图生成器</div>
+<div class="sub">商业级美陈方案 · 设计公司提案级输出 · 已生成10000+节庆案例</div>
 
 <div class="panel">
-
-输入节日主题：
-
-<input id="text" placeholder="例如：商场春节美陈 / 圣诞节广场美陈">
-
-<button onclick="create()">生成20组AI提示词</button>
-
+输入节日 / 场景 / 品牌元素：
+<input id="text" placeholder="例如：春节商场中庭美陈 / 圣诞品牌互动装置 / 七夕打卡装置">
+<button onclick="create()">生成20组节日美陈方案</button>
 </div>
 
 <div id="list" class="results"></div>
 
 </div>
-
 
 <script>
 
@@ -205,48 +168,28 @@ function rand(arr){
 return arr[Math.floor(Math.random()*arr.length)]
 }
 
-const scene=[
-
-"商业购物中心中庭空间",
-"城市广场公共空间",
-"文化展览馆大厅",
-"商业步行街街区空间",
-"品牌活动展示空间",
-"大型商场入口空间"
-
+const background=[
+"大型主题背景装置","弧形沉浸式背景结构","多层景深立体背景","艺术雕塑主背景","环绕式空间背景"
 ]
 
-const symbol=[
-
-"灯笼、福字、祥云",
-"圣诞树、雪花、礼物盒",
-"满月、玉兔、灯笼",
-"南瓜灯、幽灵装饰",
-"爱心、玫瑰花元素",
-"烟花、星星装饰"
-
+const interact=[
+"触控互动灯光装置","感应互动发光结构","按钮触发装置","机械互动体验装置","互动屏幕系统"
 ]
 
-const color=[
-
-"红金节日色彩",
-"红绿圣诞色彩",
-"金白节日氛围色",
-"暖橙节日氛围色",
-"粉色浪漫节日色",
-"蓝银冬季节日色"
-
+const photo=[
+"网红拍照打卡点","沉浸式拍照空间","主题拍照装置","社交分享打卡区","视觉中心拍照点"
 ]
 
-const festival=[
+const material=[
+"亚克力+金属结构","镜面不锈钢+LED灯带","玻璃材质+发光结构","轻质雕塑+喷漆工艺","灯带+透光板材"
+]
 
-"春节",
-"圣诞节",
-"中秋节",
-"情人节",
-"万圣节",
-"元旦节"
+const light=[
+"沉浸式灯光氛围","动态光影系统","渐变灯光结构","发光艺术装置","高亮视觉灯光设计"
+]
 
+const extra=[
+"增强空间层次感","强化视觉冲击力","提升用户停留时间","增强社交传播属性","打造沉浸式体验"
 ]
 
 function create(){
@@ -254,48 +197,48 @@ function create(){
 let text=document.getElementById("text").value
 
 if(text==""){
-alert("请输入节庆主题")
+alert("请输入节日主题")
 return
 }
 
 let list=document.getElementById("list")
-
 list.innerHTML=""
 
 for(let i=1;i<=20;i++){
 
-let prompt=
+let prompt=`
 
-`你需要设计的美陈是：${text}主题的节庆美陈3D效果图，
+你需要设计的美陈是：${text}互动型节日美陈3D效果图，
 
-应用场景是：${rand(scene)} + ${rand(festival)}节日，
+主背景：${rand(background)}，构建空间视觉核心，
 
-核心目标是：烘托节日氛围、传递节日情感，
+互动区：设置${rand(interact)}，增强用户参与体验，
 
-设计重点是：
+拍照打卡点：打造${rand(photo)}，引导用户拍照分享，
 
-强化节日符号（${rand(symbol)}），
+装饰元素：融合节日符号与品牌视觉语言，形成统一设计体系，
 
-色彩贴合节日调性（${rand(color)}），
+材质说明：采用${rand(material)}，兼顾质感与落地可执行性，
 
-兼顾大众审美，整体设计温馨喜庆、视觉吸引力强，
+灯光效果：运用${rand(light)}，提升整体氛围与夜间视觉效果，
 
-打造具有节日氛围的商业美陈空间，
+设计强化：${rand(extra)}，
 
-画面要求：真实3D渲染效果图，商业节庆美陈设计，空间层次丰富，灯光氛围强烈，高清视觉效果，适用于AI绘画生成`
+整体风格：现代、简洁、大气，具有强互动属性与打卡传播力，
+
+画面要求：
+C4D渲染风格，商业级3D效果图，正面完全展示视角，背景纯白色，空间层次清晰，细节真实，可直接用于品牌提案与AI绘画生成
+
+`
 
 let card=document.createElement("div")
 
 card.className="card"
 
 card.innerHTML=`
-
-<div class="cardTitle">提示词 ${i}</div>
-
+<div class="cardTitle">方案 ${i}</div>
 <div class="prompt">${prompt}</div>
-
 <button class="copy" onclick="copy(this)">复制提示词</button>
-
 `
 
 list.appendChild(card)
@@ -305,21 +248,15 @@ list.appendChild(card)
 }
 
 function copy(btn){
-
 let text=btn.previousElementSibling.innerText
-
 navigator.clipboard.writeText(text)
-
 btn.innerText="已复制"
-
 setTimeout(()=>{
 btn.innerText="复制提示词"
 },1500)
-
 }
 
 </script>
 
 </body>
-
 </html>
